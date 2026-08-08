@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriCast | Micro Local Weather Intelligence</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">🌱</div>
+            <div>
+                <h2>AgriCast</h2>
+                <span>Microclimate Intelligence</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#forecast">Forecast</a>
+            <a href="#satellite">Satellite</a>
+            <a href="#recommendations">Recommendations</a>
+        </nav>
+
+        <button class="location-btn" onclick="changeLocation()">
+            📍 <span id="locationName">My Farm</span>
+        </button>
+
+    </header>
+
+
+    <main id="dashboard">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="badge">
+                    ● LIVE FARM INTELLIGENCE
+                </div>
+
+                <h1>
+                    Weather intelligence
+                    <span>for every field.</span>
+                </h1>
+
+                <p>
+                    Predicting localized microclimate changes up to 24 hours
+                    ahead using satellite imagery, IoT sensors and AI.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="primary-btn" onclick="scrollToForecast()">
+                        View 24-Hour Forecast →
+                    </button>
+
+                    <button class="secondary-btn" onclick="showReport()">
+                        Generate Farm Report
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="hero-weather">
+
+                <div class="weather-top">
+                    <div>
+                        <span>Current Conditions</span>
+                        <h2 id="currentTemp">28°</h2>
+                    </div>
+
+                    <div class="weather-icon">
+                        ☀️
+                    </div>
+                </div>
+
+                <p id="weatherDescription">
+                    Partly Cloudy
+                </p>
+
+                <div class="weather-details">
+
+                    <div>
+                        <span>Humidity</span>
+                        <strong id="humidity">72%</strong>
+                    </div>
+
+                    <div>
+                        <span>Wind</span>
+                        <strong id="wind">11 km/h</strong>
+                    </div>
+
+                    <div>
+                        <span>Rain</span>
+                        <strong id="rain">18%</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALERT -->
+
+        <section class="alert-card">
+
+            <div class="alert-icon">
+                ⚠️
+            </div>
+
+            <div class="alert-content">
+
+                <h3>Microclimate Alert</h3>
+
+                <p>
+                    Rain probability is expected to increase significantly
+                    between <strong>16:00–19:00</strong>.
+                    Consider completing harvesting before 15:00.
+                </p>
+
+            </div>
+
+            <span class="alert-level">
+                MODERATE RISK
+            </span>
+
+        </section>
+
+
+        <!-- SENSOR STATS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    🌡️
+                </div>
+
+                <div>
+                    <span>Air Temperature</span>
+                    <h3 id="statTemp">28.4°C</h3>
+                    <small class="positive">↑ 1.2° from yesterday</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    💧
+                </div>
+
+                <div>
+                    <span>Soil Moisture</span>
+                    <h3 id="soilMoisture">64%</h3>
+                    <small class="positive">Optimal</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    🌧️
+                </div>
+
+                <div>
+                    <span>Rain Probability</span>
+                    <h3>18%</h3>
+                    <small>Next 6 hours</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    🛰️
+                </div>
+
+                <div>
+                    <span>Satellite Update</span>
+                    <h3>12 min</h3>
+                    <small class="positive">Data available</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FORECAST -->
+
+        <section id="forecast" class="section">
+
+            <div class="section-header">
+
+                <div>
+                    <span class="section-label">PREDICTIVE ANALYTICS</span>
+                    <h2>Next 24 Hours</h2>
+                    <p>
+                        AI-generated microclimate forecast for your farm.
+                    </p>
+                </div>
+
+                <div class="confidence">
+                    <span>Prediction confidence</span>
+                    <strong>92%</strong>
+                </div>
+
+            </div>
+
+
+            <div class="chart-card">
+
+                <canvas id="weatherChart"></canvas>
+
+            </div>
+
+
+            <div class="hourly-grid" id="hourlyGrid">
+
+            </div>
+
+        </section>
+
+
+        <!-- SATELLITE -->
+
+        <section id="satellite" class="section">
+
+            <div class="section-header">
+
+                <div>
+                    <span class="section-label">EARTH OBSERVATION</span>
+                    <h2>Satellite + Sensor Intelligence</h2>
+
+                    <p>
+                        Combining satellite imagery with on-field sensor readings.
+                    </p>
+                </div>
+
+                <div class="data-status">
+                    <span class="status-dot"></span>
+                    DATA STREAM ACTIVE
+                </div>
+
+            </div>
+
+
+            <div class="satellite-grid">
+
+                <div class="satellite-map">
+
+                    <div class="map-overlay">
+
+                        <div class="map-title">
+                            🛰️ NDVI Vegetation Map
+                        </div>
+
+                        <div class="map-legend">
+
+                            <div>
+                                <span class="legend green-dark"></span>
+                                Healthy
+                            </div>
+
+                            <div>
+                                <span class="legend green-light"></span>
+                                Moderate
+                            </div>
+
+                            <div>
+                                <span class="legend yellow"></span>
+                                Water Stress
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="farm-map">
+
+                        <div class="field field-1"></div>
+                        <div class="field field-2"></div>
+                        <div class="field field-3"></div>
+                        <div class="field field-4"></div>
+
+                        <div class="sensor sensor-1">📡</div>
+                        <div class="sensor sensor-2">📡</div>
+                        <div class="sensor sensor-3">📡</div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="sensor-panel">
+
+                    <h3>IoT Sensor Network</h3>
+
+                    <div class="sensor-row">
+
+                        <div>
+                            <span class="sensor-name">
+                                🌡️ Soil Temperature
+                            </span>
+
+                            <small>Sensor #001</small>
+                        </div>
+
+                        <strong>24.6°C</strong>
+
+                        <span class="online">ONLINE</span>
+
+                    </div>
+
+
+                    <div class="sensor-row">
+
+                        <div>
+                            <span class="sensor-name">
+                                💧 Soil Moisture
+                            </span>
+
+                            <small>Sensor #002</small>
+                        </div>
+
+                        <strong>64%</strong>
+
+                        <span class="online">ONLINE</span>
+
+                    </div>
+
+
+                    <div class="sensor-row">
+
+                        <div>
+                            <span class="sensor-name">
+                                🌡️ Humidity
+                            </span>
+
+                            <small>Sensor #003</small>
+                        </div>
+
+                        <strong>72%</strong>
+
+                        <span class="online">ONLINE</span>
+
+                    </div>
+
+
+                    <div class="sensor-row">
+
+                        <div>
+                            <span class="sensor-name">
+                                🌧️ Rain Gauge
+                            </span>
+
+                            <small>Sensor #004</small>
+                        </div>
+
+                        <strong>0.0 mm</strong>
+
+                        <span class="online">ONLINE</span>
+
+                    </div>
+
+
+                    <button class="refresh-btn" onclick="refreshSensors()">
+                        ↻ Refresh Sensor Data
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECOMMENDATIONS -->
+
+        <section id="recommendations" class="section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-label">
+                        AI FARM ASSISTANT
+                    </span>
+
+                    <h2>What should you do today?</h2>
+
+                    <p>
+                        Recommendations generated from weather, soil and crop data.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="recommendation-grid">
+
+
+                <div class="recommendation-card harvest">
+
+                    <div class="recommendation-icon">
+                        🌾
+                    </div>
+
+                    <div class="recommendation-content">
+
+                        <span class="recommendation-tag">
+                            HARVEST
+                        </span>
+
+                        <h3>Harvest before 15:00</h3>
+
+                        <p>
+                            Rain probability increases to 68% after 16:00.
+                            Harvest mature crops before rainfall begins.
+                        </p>
+
+                        <div class="recommendation-footer">
+                            <span>Confidence</span>
+                            <strong>94%</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recommendation-card irrigation">
+
+                    <div class="recommendation-icon">
+                        💧
+                    </div>
+
+                    <div class="recommendation-content">
+
+                        <span class="recommendation-tag">
+                            IRRIGATION
+                        </span>
+
+                        <h3>Delay irrigation</h3>
+
+                        <p>
+                            Soil moisture is currently 64%.
+                            Expected rainfall can naturally replenish the field.
+                        </p>
+
+                        <div class="recommendation-footer">
+                            <span>Water saved</span>
+                            <strong>~420 L</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recommendation-card spraying">
+
+                    <div class="recommendation-icon">
+                        🌿
+                    </div>
+
+                    <div class="recommendation-content">
+
+                        <span class="recommendation-tag">
+                            SPRAYING
+                        </span>
+
+                        <h3>Ideal window: 09:00–12:00</h3>
+
+                        <p>
+                            Low wind speed and dry conditions provide
+                            a good window for crop spraying.
+                        </p>
+
+                        <div class="recommendation-footer">
+                            <span>Confidence</span>
+                            <strong>89%</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FARM HEALTH -->
+
+        <section class="section">
+
+            <div class="farm-health">
+
+                <div class="health-header">
+
+                    <div>
+                        <span class="section-label">
+                            FIELD INTELLIGENCE
+                        </span>
+
+                        <h2>Farm Health Score</h2>
+                    </div>
+
+                    <div class="score">
+                        <strong>87</strong>
+                        <span>/100</span>
+                    </div>
+
+                </div>
+
+
+                <div class="progress">
+
+                    <div class="progress-fill"></div>
+
+                </div>
+
+
+                <div class="health-items">
+
+                    <div>
+                        <span>🌱 Crop Health</span>
+                        <strong>92%</strong>
+                    </div>
+
+                    <div>
+                        <span>💧 Soil Condition</span>
+                        <strong>84%</strong>
+                    </div>
+
+                    <div>
+                        <span>🌦️ Weather Risk</span>
+                        <strong>78%</strong>
+                    </div>
+
+                    <div>
+                        <span>🛰️ Data Quality</span>
+                        <strong>95%</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <div class="footer-logo">
+            🌱 <strong>AgriCast</strong>
+        </div>
+
+        <p>
+            Microclimate intelligence for smarter farming.
+        </p>
+
+        <span>
+            Hack MXS 26 • Prototype
+        </span>
+
+    </footer>
+
+
+    <div id="toast" class="toast">
+        Sensor data updated successfully.
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
